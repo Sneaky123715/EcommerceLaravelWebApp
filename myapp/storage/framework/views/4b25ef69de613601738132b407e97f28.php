@@ -1,0 +1,2 @@
+<a <?php echo e($attributes->merge(['class' => 'block w-full px-4 py-2 text-start text-sm leading-5 text-white hover:bg-yellow-50 hover:text-yellow-700 focus:outline-none focus:bg-yellow-50 focus:text-yellow-700 transition duration-150 ease-in-out'])); ?>><?php echo e($slot); ?></a>
+<?php /**PATH C:\EcommerceLaravelWebAppMenor\myapp\resources\views\components\dropdown-link.blade.php ENDPATH**/ ?>

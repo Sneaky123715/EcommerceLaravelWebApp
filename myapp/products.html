@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - TechHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #8000ff;
+            --dark: #0a0e27;
+            --darker: #050811;
+            --card-bg: rgba(15, 23, 42, 0.6);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 50%, #1a0033 100%);
+            color: #e0e0ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(128, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 14, 39, 0.8);
+            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a, nav button {
+            color: #e0e0ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .header-section {
+            margin-bottom: 3rem;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-section p {
+            color: #b0b0e0;
+            font-size: 1.1rem;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            min-height: 2.8em;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: var(--dark);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .btn-wishlist {
+            background: transparent;
+            border: 1px solid rgba(255, 0, 110, 0.5);
+            color: var(--secondary);
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.9);
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #808080;
+            margin-top: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="/" class="logo">
+                <span>⚡</span>
+                <span>TechHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/shop">Shop</a>
+                <a href="/cart">Cart</a>
+                <a href="/login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header-section">
+            <h1>🛍️ Featured Products</h1>
+            <p>Discover our premium selection of gaming gear and tech equipment</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://rkgamingstore.com/cdn/shop/files/RKROYALKLUDGEM7575_GasketMountWirelessGamingKeyboard_2.png?v=1758185283&width=713" alt="M75 75% Wireless Gaming Keyboard" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">M75 75% Wireless Gaming Keyboard</h3>
+                    <div class="product-price">₱3,600.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://images.offerup.com/MxMGeSPx918vQ4l4h4a-bmMU_EI=/865x573/23c1/23c15f32de244c75833e169dec1f62ee.jpg" alt="Airpod Pro Gen 2" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Airpod Pro Gen 2</h3>
+                    <div class="product-price">₱5,000.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://images-cdn.ubuy.co.in/65f1abea6f15032e663e11fe-dell-optiplex-7040-desktop-computer-pc.jpg" alt="DELL Optiplex 7040 Desktop Computer PC" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">DELL Optiplex 7040 Desktop Computer PC</h3>
+                    <div class="product-price">₱7,500.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="https://www.itech.ph/wp-content/uploads/2020/09/LOGITECH-G502-LIGHTSPEED-WIRELESS-GAMING-MOUSE.png" alt="Logitech G502 Lightspeed Wireless Gaming Mouse" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Logitech G502 Lightspeed Wireless Gaming Mouse</h3>
+                    <div class="product-price">₱5,000.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img src="https://boxxe.com/media/catalog/product/1/4/1455dcd08cc9fbea7d9bada13ffe38865da6b640.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:" alt="MSI MPG B550 Gaming Plus AMD B550 Socket AM4 ATX" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">MSI MPG B550 Gaming Plus AMD B550 Socket AM4 ATX</h3>
+                    <div class="product-price">₱8,200.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img src="https://ecommerce.datablitz.com.ph/cdn/shop/files/zdgnzxfdgnxdfghnm_700x.jpg?v=1732255069" alt="Sony PlayStation PS5 Pro Console Digital Version 2TB" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Sony PlayStation PS5 Pro Console Digital Version 2TB</h3>
+                    <div class="product-price">₱44,150.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <img src="https://ecommerce.datablitz.com.ph/cdn/shop/files/h732_8_529430f6-6425-4bab-b18d-d46b5c3b4889_700x.jpg?v=1747620252" alt="Asus ROG Strix Scar 16 G635LW-RW118WSM Gaming Laptop" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Asus ROG Strix Scar 16 G635LW-RW118WSM Gaming Laptop | 16" 2.5K (2560x1600) Mini LED 240Hz | Core Ultra 9 275HX | 32GB RAM | 2TB SSD | RTX 5080</h3>
+                    <div class="product-price">₱243,995.00</div>
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 TechHub. All rights reserved. | Premium Tech Marketplace</p>
+    </footer>
+</body>
+</html>
